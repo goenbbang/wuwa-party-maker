@@ -4821,28 +4821,28 @@
     {
       "id": "c_heavy",
       "name": "공용 강화",
-      "iconImage": "IconMatrix/T_IconMatrix_common",
+      "iconImage": "IconProperty/T_Iconpropertyredattack_UI",
       "iconSvg": "",
       "desc": "적군이 받는 피해가 최종적으로 20% 증가되고, 받는 공명 해방 피해가 최종적으로 20% 증가된다"
     },
     {
       "id": "c_anomaly",
       "name": "이상 효과 강화",
-      "iconImage": "IconMatrix/T_IconMatrix_anomaly",
+      "iconImage": "IconProperty/T_Iconpropertyredice_UI",
       "iconSvg": "",
       "desc": "캐릭터가 이상 효과 추가 시, 목표가 받는 피해를 최종적으로 25% 증가시키고, 30초간 지속된다.\n적군이 받는 서리 효과의 피해가 최종적으로 80% 증가된다"
     },
     {
       "id": "c_echo",
       "name": "기본 피해 강화",
-      "iconImage": "IconMatrix/T_IconMatrix_basic",
+      "iconImage": "IconProperty/T_Iconpropertyredphysics_UI",
       "iconSvg": "",
       "desc": "캐릭터가 실드 획득 시, 피해가 최종적으로 25% 증가되고, 2초간 지속된다.\n에코 어빌리티 피해가 최종적으로 65% 증가된다.\n캐릭터가 합일 대응 시, 입히는 피해가 최종적으로 55% 증가되고, 30초간 지속된다"
     },
     {
       "id": "c_tune",
       "name": "조화도 파괴 강화",
-      "iconImage": "IconMatrix/T_IconMatrix_tune",
+      "iconImage": "IconProperty/T_Iconpropertyredcrit_UI",
       "iconSvg": "",
       "desc": "캐릭터가 조화도 · 이탈 상태 추가 시, 파티 내 모든 캐릭터의 피해가 최종적으로 25% 증가되고, 30초간 지속된다.\n캐릭터가 조화 파동 피해를 입힌 후, 입히는 피해가 최종적으로 30% 증가되고, 30초간 지속된다"
     }
