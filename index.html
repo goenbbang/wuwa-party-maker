@@ -417,6 +417,7 @@
     /* 검색창 지우기(X) 버튼: 입력이 있을 때만 보임 */
     .sc-wrap { position: relative; display: block; flex: 1; min-width: 0; }
     .sc-wrap > input { padding-right: 32px !important; }
+    .sc-wrap > svg, .sc-wrap > i { z-index: 1; }
     .sc-x { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #64748b; transition: color .15s; }
     .sc-x:hover { color: #e2e8f0; }
     .sc-x svg { width: 14px; height: 14px; }
@@ -5530,7 +5531,9 @@
         if (input.parentElement.classList.contains('sc-wrap')) return;
         const wrap = document.createElement('span');
         wrap.className = 'sc-wrap';
+        const icon = input.previousElementSibling?.matches('[data-lucide="search"], svg.lucide-search') ? input.previousElementSibling : null;
         input.before(wrap); wrap.append(input);
+        if (icon) wrap.prepend(icon);   // 왼쪽 돋보기도 같은 틀 안에 넣어야 입력칸 배경에 가려지지 않음
         wrap.insertAdjacentHTML('beforeend', '<button type="button" class="sc-x" aria-label="검색어 지우기" title="지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>');
       });
     }
