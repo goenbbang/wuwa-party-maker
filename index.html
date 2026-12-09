@@ -4083,7 +4083,7 @@
 
     // 끌기 중 화면 위·아래 가장자리에 가까이 가면 자동 스크롤 (가까울수록 빠르게)
     const edgeScroll = (() => {
-      const EDGE = 80, MAX_SPEED = 22;
+      const EDGE = 80, MAX_SPEED = 32;
       let dragging = false, lastY = -1, raf = 0;
       const tick = () => {
         if (!dragging) { raf = 0; return; }
@@ -4112,7 +4112,7 @@
       e.preventDefault();
       const from = parseInt(row.dataset.pidx);
       const sx = e.clientX, sy = e.clientY;
-      let ghost = null, offX = 0, offY = 0, lx = sx, ly = sy;
+      let ghost = null, offX = 0, offY = 0, lx = sx, ly = sy, frame = 0;
       const mark = () => {
         const el = document.elementFromPoint(lx, ly);
         const target = el && el.closest('#parties-container .party-row');
@@ -4126,28 +4126,37 @@
         offX = sx - r.left; offY = sy - r.top;
         ghost = row.cloneNode(true);
         ghost.classList.remove('drop-before', 'drop-after');
-        Object.assign(ghost.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0', zIndex: '9999', pointerEvents: 'none', opacity: '0.85', boxShadow: '0 12px 32px rgba(0,0,0,.6)' });
+        Object.assign(ghost.style, { position: 'fixed', left: '0', top: '0', width: r.width + 'px', margin: '0', zIndex: '9999', pointerEvents: 'none', opacity: '0.85', boxShadow: '0 12px 32px rgba(0,0,0,.6)', transition: 'none', willChange: 'transform', transform: `translate3d(${r.left}px, ${r.top}px, 0)` });
         document.body.appendChild(ghost);
         row.classList.add('opacity-40');
         document.body.style.cursor = 'grabbing';
         edgeScroll.start();
       };
+      // 복사본 위치·놓을 자리 계산은 화면 그릴 때 한 번만
+      const paint = () => {
+        frame = 0;
+        if (!ghost) return;
+        ghost.style.transform = `translate3d(${lx - offX}px, ${ly - offY}px, 0)`;
+        mark();
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
       const onMove = (ev) => {
         lx = ev.clientX; ly = ev.clientY;
         if (!ghost) { if (Math.hypot(lx - sx, ly - sy) < 4) return; begin(); }
-        ghost.style.left = (lx - offX) + 'px'; ghost.style.top = (ly - offY) + 'px';
         edgeScroll.move(ly);
-        mark();
+        schedule();
       };
-      const onScroll = () => { if (ghost) mark(); };
+      const onScroll = () => { if (ghost) schedule(); };
       const finish = (drop) => {
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('pointercancel', onCancel);
         window.removeEventListener('keydown', onKey);
         window.removeEventListener('scroll', onScroll, true);
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
         if (!ghost) return;
         edgeScroll.stop();
+        mark();
         ghost.remove();
         row.classList.remove('opacity-40');
         document.body.style.cursor = '';
